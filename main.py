@@ -34,7 +34,7 @@ async def chat(update: Update, context: ContextTypes.DEFAULT_TYPE):
         sources_text += s.get("href", "") + "\n\n"
     prompt = "انت مساعد ذكي بترد بالعربي المصري البسيط. جاوب اعتمادا على المصادر لو مفيدة وحط رقم المصدر جنب المعلومة. متخترعش مصادر.\n\nالمصادر:\n" + sources_text + "\nسؤال المستخدم: " + question
     try:
-        response = client.models.generate_content(model="gemini-3.8-flash"", contents=prompt)
+        response = client.models.generate_content(model="gemini-3.8-flash", contents=prompt)
         answer = response.text
     except Exception as e:
         answer = "حصلت مشكلة: " + str(e)
